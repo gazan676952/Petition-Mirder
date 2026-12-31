@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirder_hell в легенды</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600&display=swap">
+
+<style>
+:root {
+  --bg: #f3f4f9;
+  --panel: #fff;
+  --fg: #171a2e;
+  --muted: #565b78;
+  --gold: #8a6100;
+  --line: #c9a23a;
+  --btn: #f2bd2c;
+  --btnfg: #1c1600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11142a;
+    --panel: #1a1e3b;
+    --fg: #eef0fb;
+    --muted: #a9aed0;
+    --gold: #f5c542;
+    --line: #8c7126;
+    color-scheme: dark;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+}
+
+main {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: grid;
+  gap: 28px;
+}
+
+h1, .name {
+  font-family: 'Russo One', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.plaque {
+  border: 3px double var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.plaque small {
+  display: block;
+  color: var(--muted);
+}
+
+.name {
+  font-size: clamp(1.8rem, 9vw, 3rem);
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+
+button {
+  font: 600 1rem Inter, system-ui, sans-serif;
+  background: var(--btn);
+  color: var(--btnfg);
+  border: 0;
+  border-radius: 6px;
+  padding: 14px 20px;
+  width: 100%;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+#message {
+  display: none;
+  text-align: center;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+  <h1>Петиция: добавить Mirder_hell в легенды канала Medilian</h1>
+
+  <div class="plaque">
+    <small>Легенды канала Medilian</small>
+    <div class="name">Mirder_hell</div>
+    <small>место ждёт решения Medilian</small>
+  </div>
+
+  <section>
+    <p>Уважаемый Medilian!</p>
+
+    <p>
+      Просим добавить пользователя
+      <b>Mirder_hell</b> в легенды вашего канала.
+    </p>
+
+    <p>
+      Для сообщества это станет приятным событием
+      и знаком признания его участия в жизни канала.
+    </p>
+
+    <p>
+      Поддержите эту инициативу своим голосом!
+    </p>
+  </section>
+
+  <section>
+    <button id="voteBtn" onclick="sendVote()">
+      Я за
+    </button>
+
+    <p id="message" role="status" aria-live="polite">
+      Голос отправлен!
+    </p>
+  </section>
+
+</main>
+
+<script>
+function sendVote() {
+  const button = document.getElementById("voteBtn");
+  const message = document.getElementById("message");
+
+  button.disabled = true;
+  button.textContent = "Вы проголосовали";
+
+  message.style.display = "block";
+}
+</script>
+
+</body>
+</html>
